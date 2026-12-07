@@ -1,0 +1,80 @@
+{% extends "produtos/base.html" %}
+
+{% block titulo %}Carrinho - Padaria Pão Dourado{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-4">
+    <h1 class="titulo-secao">Seu carrinho</h1>
+
+    {% if itens %}
+    <div class="table-responsive">
+        <table class="table align-middle bg-white shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Produto</th>
+                    <th class="text-end">Preço</th>
+                    <th style="width: 220px;">Quantidade</th>
+                    <th class="text-end">Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in itens %}
+                <tr>
+                    <td><a href="{% url 'produtos:detalhe' item.produto.pk %}" class="link-padaria fw-semibold">{{ item.produto.nome }}</a></td>
+                    <td class="text-end">R$ {{ item.produto.preco|floatformat:2 }}</td>
+                    <td>
+                        <form method="post" action="{% url 'produtos:atualizar' item.produto.pk %}" class="d-flex gap-2">
+                            {% csrf_token %}
+                            <input type="number" name="quantidade" value="{{ item.quantidade }}" min="0" max="{{ item.produto.estoque }}" class="form-control form-control-sm">
+                            <button class="btn btn-outline-padaria btn-sm" type="submit">Atualizar</button>
+                        </form>
+                    </td>
+                    <td class="text-end fw-semibold">R$ {{ item.subtotal|floatformat:2 }}</td>
+                    <td class="text-end">
+                        <form method="post" action="{% url 'produtos:remover' item.produto.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Remover {{ item.produto.nome }}">&times;</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Total</th>
+                    <th class="text-end preco">R$ {{ total|floatformat:2 }}</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-7">
+            <form method="post" action="{% url 'produtos:finalizar' %}" class="card card-body shadow-sm">
+                {% csrf_token %}
+                <h5>Finalizar pedido para retirada</h5>
+                <label for="nome" class="form-label">Nome para retirada no balcão</label>
+                <input type="text" id="nome" name="nome" class="form-control mb-3" placeholder="Seu nome" required>
+                <button type="submit" class="btn btn-padaria btn-lg">Confirmar pedido</button>
+            </form>
+        </div>
+        <div class="col-md-5 d-flex align-items-start gap-2">
+            <a href="{% url 'produtos:catalogo' %}" class="btn btn-outline-padaria">Continuar comprando</a>
+            <form method="post" action="{% url 'produtos:limpar' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger">Esvaziar carrinho</button>
+            </form>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <div class="display-1">🛒</div>
+        <p class="lead mt-3">Seu carrinho está vazio.</p>
+        <a href="{% url 'produtos:catalogo' %}" class="btn btn-padaria btn-lg">Ver produtos</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "produtos/base.html" %}
+
+{% block titulo %}Pedido confirmado - Padaria Pão Dourado{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-5" style="max-width: 720px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <div class="display-3">✅</div>
+                <h1 class="h2 fw-bold">Pedido confirmado!</h1>
+                <p class="text-muted mb-0">Obrigado, <strong>{{ nome }}</strong>. Seu pedido nº <strong>{{ numero }}</strong> estará pronto para retirada no balcão, sem fila.</p>
+            </div>
+            <ul class="list-group mb-3">
+                {% for item in itens %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ item.quantidade }} x {{ item.produto.nome }}</span>
+                    <span>R$ {{ item.subtotal|floatformat:2 }}</span>
+                </li>
+                {% endfor %}
+                <li class="list-group-item d-flex justify-content-between fw-bold">
+                    <span>Total a pagar na retirada</span>
+                    <span>R$ {{ total|floatformat:2 }}</span>
+                </li>
+            </ul>
+            <div class="text-center">
+                <a href="{% url 'produtos:home' %}" class="btn btn-padaria">Voltar ao início</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

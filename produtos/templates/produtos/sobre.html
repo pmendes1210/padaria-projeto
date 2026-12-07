@@ -1,0 +1,41 @@
+{% extends "produtos/base.html" %}
+
+{% block titulo %}Sobre nós - Padaria Pão Dourado{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-4">
+    <h1 class="titulo-secao">Sobre a Padaria Pão Dourado</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <p>A Padaria Pão Dourado nasceu do carinho por receitas de família e do cuidado com cada fornada. Há anos servimos o bairro com pães, doces e café feitos todos os dias, com ingredientes selecionados.</p>
+            <p>Percebemos que, nos horários de pico, muitos clientes perdiam tempo em filas ou precisavam se deslocar até a loja só para saber se determinado produto ainda estava disponível. Por isso criamos este site: aqui você consulta o cardápio, vê o estoque, monta o pedido e só passa na padaria para retirar.</p>
+            <h4 class="mt-4">Como funciona</h4>
+            <ol>
+                <li>Escolha os produtos no catálogo.</li>
+                <li>Adicione ao carrinho e confirme o pedido com seu nome.</li>
+                <li>Retire no balcão e pague na loja.</li>
+            </ol>
+        </div>
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>Missão</h5>
+                    <p class="mb-0">Oferecer produtos frescos e um atendimento ágil, unindo tradição e tecnologia.</p>
+                </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>Visão</h5>
+                    <p class="mb-0">Ser a padaria de referência do bairro em qualidade e praticidade.</p>
+                </div>
+            </div>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Valores</h5>
+                    <p class="mb-0">Qualidade, respeito ao cliente, frescor e inovação.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

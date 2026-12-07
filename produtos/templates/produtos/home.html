@@ -1,0 +1,59 @@
+{% extends "produtos/base.html" %}
+
+{% block titulo %}Padaria Pão Dourado - Início{% endblock %}
+
+{% block conteudo %}
+<section class="banner">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 text-center text-lg-start">
+                <h1 class="display-4 fw-bold">Pão quentinho, <br>sem fila e sem pressa.</h1>
+                <p class="lead">Escolha seus produtos pelo site, monte seu pedido e retire no balcão na hora que combinar com a sua rotina.</p>
+                <a href="{% url 'produtos:catalogo' %}" class="btn btn-light btn-lg me-2">Ver produtos</a>
+                <a href="{% url 'produtos:sobre' %}" class="btn btn-outline-light btn-lg">Conheça a padaria</a>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center banner-emoji">🥐🥖☕</div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="beneficio">
+                <div class="beneficio-icone">⏱️</div>
+                <h5>Menos filas</h5>
+                <p class="text-muted mb-0">Seu pedido chega pronto ao balcão, é só retirar.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="beneficio">
+                <div class="beneficio-icone">🏠</div>
+                <h5>Compre de casa</h5>
+                <p class="text-muted mb-0">Veja o cardápio completo sem se deslocar até a loja.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="beneficio">
+                <div class="beneficio-icone">🔥</div>
+                <h5>Sempre fresquinho</h5>
+                <p class="text-muted mb-0">Fornadas ao longo do dia e estoque atualizado em tempo real.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="titulo-secao mb-0">Destaques do dia</h2>
+        <a href="{% url 'produtos:catalogo' %}" class="link-padaria">Ver todos &rarr;</a>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        {% for produto in destaques %}
+        <div class="col">{% include "produtos/_card.html" %}</div>
+        {% empty %}
+        <p class="text-muted">Nenhum produto cadastrado ainda. Rode <code>python manage.py popular_produtos</code>.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

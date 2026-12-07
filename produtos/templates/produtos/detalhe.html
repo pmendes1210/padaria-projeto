@@ -1,0 +1,50 @@
+{% extends "produtos/base.html" %}
+
+{% block titulo %}{{ produto.nome }} - Padaria Pão Dourado{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'produtos:home' %}">Início</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'produtos:catalogo' %}">Produtos</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ produto.nome }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            {% if produto.imagem %}
+                <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" class="img-fluid rounded shadow-sm w-100">
+            {% else %}
+                <div class="produto-placeholder produto-placeholder-grande rounded shadow-sm">🥖</div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="fw-bold">{{ produto.nome }}</h1>
+            <p class="preco preco-grande">R$ {{ produto.preco|floatformat:2 }}</p>
+            <p>{{ produto.descricao|linebreaksbr }}</p>
+            <p>
+                {% if produto.disponivel %}
+                    <span class="badge bg-success">Em estoque</span>
+                    <span class="text-muted ms-2">{{ produto.estoque }} unidade{{ produto.estoque|pluralize }} disponível{{ produto.estoque|pluralize:"is" }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">Esgotado</span>
+                {% endif %}
+            </p>
+
+            <form method="post" action="{% url 'produtos:adicionar' produto.pk %}" class="row g-2 align-items-end">
+                {% csrf_token %}
+                <div class="col-4 col-sm-3">
+                    <label for="quantidade" class="form-label">Quantidade</label>
+                    <input type="number" id="quantidade" name="quantidade" class="form-control" value="1" min="1" max="{{ produto.estoque }}" {% if not produto.disponivel %}disabled{% endif %}>
+                </div>
+                <div class="col-8 col-sm-9">
+                    <button type="submit" class="btn btn-padaria btn-lg" {% if not produto.disponivel %}disabled{% endif %}>🛒 Adicionar ao carrinho</button>
+                </div>
+            </form>
+            <a href="{% url 'produtos:catalogo' %}" class="d-inline-block mt-3 link-padaria">&larr; Voltar ao catálogo</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
